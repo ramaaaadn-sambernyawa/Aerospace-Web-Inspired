@@ -1,0 +1,261 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aerospace Showcase — Lockheed & Northrop Inspired</title>
+  <meta name="description" content="Showcase sederhana bertema aerospace — profil, produk, dan kontak." />
+
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa6b2; --accent:#2dd4bf; --glass: rgba(255,255,255,0.04);
+      --maxw:1100px; --radius:12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071029 0%, #081827 100%);color:#e6eef6}
+    a{color:var(--accent);text-decoration:none}
+
+    /* Container */
+    .container{max-width:var(--maxw);margin:0 auto;padding:24px}
+
+    /* Header / Navbar (flexbox) */
+    header{backdrop-filter: blur(6px);background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px 0;position:sticky;top:0;z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#0ea5a4,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:#042027}
+    nav ul{display:flex;gap:14px;align-items:center;margin:0;padding:0;list-style:none}
+    .btn{background:var(--accent);color:#042027;padding:8px 12px;border-radius:8px;font-weight:600}
+    .toggle{display:none;background:transparent;border:0;color:var(--accent)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
+    .hero .eyebrow{color:var(--muted);font-weight:600}
+    .hero h1{font-size:36px;margin:8px 0 14px;line-height:1.05}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .hero .cta-row{display:flex;gap:12px;align-items:center}
+
+    /* Card panel (flex) */
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* About */
+    .about{display:flex;gap:20px;align-items:center;padding:36px 0}
+    .about img{width:100%;border-radius:10px;object-fit:cover}
+
+    /* Aircraft / Gallery (grid) */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:24px 0}
+    .aircraft{background:var(--card);padding:12px;border-radius:10px}
+    .aircraft img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .aircraft h4{margin:8px 0 4px}
+    .aircraft p{color:var(--muted);font-size:14px;margin:0}
+
+    /* Stats (grid) */
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .stat{background:var(--glass);padding:12px;border-radius:10px;text-align:center}
+    .stat h3{margin:0}
+    .stat p{margin:6px 0 0;color:var(--muted)}
+
+    /* Contact (flex) */
+    .contact{display:flex;gap:18px;align-items:center;padding:28px 0}
+    .contact form{flex:1;display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+
+    footer{border-top:1px solid rgba(255,255,255,0.03);padding:20px 0;margin-top:24px;color:var(--muted)}
+
+    /* Responsive adjustments */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:680px){
+      nav ul{display:none}
+      .toggle{display:block}
+      .hero h1{font-size:28px}
+      .gallery{grid-template-columns:1fr}
+      .about{flex-direction:column}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .contact{flex-direction:column}
+    }
+
+    /* Mobile nav open state */
+    .mobile-nav{display:none;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:10px;margin-top:10px}
+    .mobile-nav.open{display:block}
+
+    /* small touches */
+    .muted{color:var(--muted)}
+    .chip{display:inline-block;padding:6px 10px;background:rgba(45,212,191,0.12);border-radius:999px;color:var(--accent);font-weight:600}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>
+          <div style="font-weight:700">AERO SHOWCASE</div>
+          <div class="muted" style="font-size:12px">Inspired by Lockheed / Northrop designs</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <button class="toggle" id="navToggle" aria-expanded="false">☰</button>
+        <ul id="navList">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#aircraft">Aircraft</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="btn" href="#contact">Get In Touch</a>
+      </div>
+    </div>
+    <div class="container">
+      <div id="mobileNav" class="mobile-nav" aria-hidden="true">
+        <a href="#home">Home</a> — <a href="#about">About</a> — <a href="#aircraft">Aircraft</a> — <a href="#contact">Contact"
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">Aerospace • Engineering • Innovation</div>
+        <h1 id="hero-title">Designing the future of flight — aerospace engineering showcase</h1>
+        <p>Explore a compact portfolio inspired by leading industry names (Lockheed, Northrop). This mock-up highlights iconic platforms, capabilities, and recent conceptual projects.</p>
+        <div class="cta-row">
+          <a class="btn" href="#aircraft">Explore Aircraft</a>
+          <a class="muted" href="#about">Learn More →</a>
+        </div>
+
+        <div class="stats" aria-hidden="false">
+          <div class="stat panel"><h3>1947</h3><p>Founded (example roots)</p></div>
+          <div class="stat panel"><h3>300+</h3><p>Programs & Projects</p></div>
+          <div class="stat panel"><h3>Global</h3><p>Collaborations & Partners</p></div>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Featured craft">
+        <h3>Featured Concept — Stealth Recon X</h3>
+        <p class="muted">A conceptual unmanned system combining low-observable shaping with long-endurance propulsion.</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/RQ-170_art_impression.jpg/330px-RQ-170_art_impression.jpg" alt="aircraft concept" style="width:100%;margin-top:12px;border-radius:10px">
+        <p style="font-size:13px;color:var(--muted);margin-top:10px">Read more on the concept page or download spec sheet. <a href="#contact">Request details</a>.</p>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div style="flex:1">
+        <h2 id="about-title">About the Industry & Inspiration</h2>
+        <p class="muted">This showcase draws inspiration from aerospace primes like Lockheed Martin and Northrop Grumman — companies known for platforms such as the F-22, F-35 (Lockheed) and B-2 Spirit (Northrop). The objective is to demonstrate UI/UX layout and front-end techniques for displaying technical portfolios and products.</p>
+        <ul class="muted">
+          <li>Semantic markup for accessibility</li>
+          <li>Responsive layout (mobile, tablet, desktop)</li>
+          <li>Grid gallery for products &amp; flex rows for CTAs</li>
+        </ul>
+        <p>Sources &amp; more reading: <a href="https://www.lockheedmartin.com" target="_blank" rel="noopener">Lockheed Martin</a>, <a href="https://www.northropgrumman.com" target="_blank" rel="noopener">Northrop Grumman</a>.</p>
+      </div>
+      <div style="width:420px">
+        <img src="https://g2n3c9t7.delivery.rocketcdn.me/wp-content/uploads/2025/08/NZ9_1484-1024x683.jpg" alt="hangar" />
+      </div>
+    </section>
+
+    <!-- GALLERY / AIRCRAFT -->
+    <section id="aircraft" aria-labelledby="aircraft-title">
+      <h2 id="aircraft-title">Selected Platforms &amp; Concepts</h2>
+      <p class="muted">Gallery shows historic and conceptual craft — each card includes a short summary and link to a detail page (mock).</p>
+
+      <div class="gallery" role="list">
+        <article class="aircraft panel" role="listitem">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/bf/Testflyging_av_f%C3%B8rste_norske_F-35_-1_%28cropped%29.jpg" alt="fighter jet" />
+          <h4>Fighter — Advanced Air Superiority</h4>
+          <p>Low-observable airframe with thrust-vectoring and sensor-fusion avionics. <a href="#">Details</a></p>
+        </article>
+
+        <article class="aircraft panel" role="listitem">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwgVlmzSB_OGVkT1yjl8CBhsgHsaagQBBIfg&s" alt="bomber" />
+          <h4>Bomber — Strategic Long Range</h4>
+          <p>High-endurance strategic bomber concept with stealth shaping. <a href="#">Details</a></p>
+        </article>
+
+        <article class="aircraft panel" role="listitem">
+          <img src="https://www.marids.es/wp-content/uploads/2024/09/80E-10.webp" alt="drone" />
+          <h4>UAS — Long-Endurance UAV</h4>
+          <p>Unmanned system designed for persistent ISR and communications relay. <a href="#">Details</a></p>
+        </article>
+
+        <article class="aircraft panel" role="listitem">
+          <img src="https://mma.prnewswire.com/media/469022/Lockheed_Martin_eCASS.jpg?w=2700" alt="cockpit" />
+          <h4>Avionics & Avionics Suite</h4>
+          <p>Sensor fusion, secure datalinks, and mission systems integration. <a href="#">Details</a></p>
+        </article>
+
+        <article class="aircraft panel" role="listitem">
+          <img src="https://engineering.purdue.edu/Frontiers/winter-2020-2021/research-at-the-forefront/purdue-hypersonics-receives-boost-from-northrop-grumman-shock-tunnel-donation/hypulse-web.jpg" alt="prototype" />
+          <h4>Prototype — Hypersonic Research</h4>
+          <p>Experimental design exploring high-speed materials and thermal protection. <a href="#">Details</a></p>
+        </article>
+
+        <article class="aircraft panel" role="listitem">
+          <img src="https://cdn.northropgrumman.com/-/media/Project/Northrop-Grumman/ngc/space/space-logistics/spacelogistics-mev-hero-001.jpg?h=1000&iar=0&w=2000&rev=e476d4a1511249bf8479b4f820e23d3f" alt="hangar interior" />
+          <h4>Support & Logistics</h4>
+          <p>Integrated sustainment, supply chain and autonomous maintenance systems. <a href="#">Details</a></p>
+        </article>
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div style="flex:1">
+        <h2 id="contact-title">Contact / Request Info</h2>
+        <p class="muted">Want the mockup code, assets, or to collaborate? Fill in the form and I'll respond (this is a static demo — adjust form action when integrating).</p>
+
+        <form onsubmit="event.preventDefault();alert('Form submission simulated. Copy this file, integrate backend to actually send.');">
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Email" required />
+          <textarea rows="4" placeholder="Message / Request"></textarea>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn" type="submit">Send Request</button>
+            <a class="muted" href="#">Download spec (PDF)</a>
+          </div>
+        </form>
+      </div>
+
+      <aside style="width:360px">
+        <div class="panel">
+          <h3>Developer Notes</h3>
+          <ul class="muted" style="margin:0;padding-left:18px">
+            <li>Work in progress, update further</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>AERO SHOWCASE</strong> <div class="muted" style="font-size:13px">— Frontend final project example</div>
+      </div>
+      <div class="muted" style="font-size:13px">Built with semantic HTML, CSS Grid & Flexbox • Images from Unsplash</div>
+      <div><a href="#home">Back to top</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Small JS to toggle mobile nav
+    const navToggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    navToggle?.addEventListener('click', ()=>{
+      const open = mobileNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mobileNav.setAttribute('aria-hidden', open ? 'false' : 'true');
+    });
+  </script>
+</body>
+</html>
